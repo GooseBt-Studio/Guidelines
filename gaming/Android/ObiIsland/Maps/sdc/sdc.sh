@@ -1,0 +1,3 @@
+#!/bin/sh
+export DPI=900
+find . ! -name . -type d -prune -o -type f -name '*.gv' -exec sh -c 'for f; do dot -Tsvg "$f" -o "${f%.gv}.svg"; done' sh {} \; ; find . ! -name . -type d -prune -o -type f -name '*.gv' -exec sh -c 'for f; do dot -Tpdf "$f" -o "${f%.gv}.pdf"; done' sh {} \; ; find . ! -name . -type d -prune -o -type f -name '*.gv' -exec sh -c 'for f; do dot -Tpng -Gdpi="${DPI}" "$f" -o "${f%.gv}.png"; done' sh {} \;

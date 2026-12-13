@@ -27,11 +27,6 @@ Only Chinese guidelines are provided in detail.
   - [SWF](./Windows/Flash/SWF/)：此目录保存了一些经典的 Flash 小游戏
   - [SOL](./Windows/Flash/SOL/)：此目录保存了一些经典 Flash 小游戏的游戏存档（需要启动其对应的 ``*.swf`` 并通过 ``linkToGameArchives.bat`` 打开相应的目录后手动查找到真正的 ``.sol`` 文件进行替换才能生效）
   - [``linkToGameArchives.bat``](./Windows/Flash/linkToGameArchives.bat)
-- [植物大战僵尸](./Windows/PlantsVsZombies/)
-  - [程序](./Windows/PlantsVsZombies/Program.zip)
-  - [一个可能的存档](./Windows/PlantsVsZombies/Archive.zip)
-    - 在 Windows 7 及以上的操作系统中，解压后的两个文件夹应位于 ``C:\ProgramData\PopCap Games\PlantsVsZombies\`` 下
-    - 在 Windows XP 中，解压后的两个文件夹应位于程序所在目录下
 - [愤怒的小鸟](https://archive.org/download/angry-birds-pc/)（可使用 [``fetch.py``](./Windows/Rovio/fetch.py) 拉取）
   - 愤怒的小鸟原版
   - 愤怒的小鸟里约版
@@ -40,6 +35,11 @@ Only Chinese guidelines are provided in detail.
   - 愤怒的小鸟星球大战版
   - 愤怒的小鸟星球大战版2
   - 捣蛋猪
+- [植物大战僵尸](./Windows/PlantsVsZombies/)
+  - [程序](./Windows/PlantsVsZombies/Program.zip)
+  - [一个可能的存档](./Windows/PlantsVsZombies/Archive.zip)
+    - 在 Windows 7 及以上的操作系统中，解压后的两个文件夹应位于 ``C:\ProgramData\PopCap Games\PlantsVsZombies\`` 下
+    - 在 Windows XP 中，解压后的两个文件夹应位于程序所在目录下
 
 对于愤怒的小鸟，可使用 [``gatherSaveData.py``](./Windows/Rovio/gatherSaveData.py) 将各路径上的存档保存在此目录下。
 

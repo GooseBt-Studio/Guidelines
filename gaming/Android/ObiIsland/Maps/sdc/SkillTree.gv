@@ -1,0 +1,401 @@
+digraph SkillTree {
+	graph [
+		charset="UTF-8",
+		rankdir=TB,
+		newrank=true,
+		compound=true,
+		bgcolor="white",
+		pad=0.1,
+		nodesep=0.1,
+		ranksep=0.25,
+		splines=polyline,
+		label=<<B>秘境寻宝</B>>,
+		labelloc=t,
+		fontname="Times New Roman, SimSun",
+		fontsize=24,
+		fontcolor="black"
+	];
+	
+	node [
+		shape=box,
+		style="rounded,filled",
+		fontname="Times New Roman, SimSun",
+		fontsize=14,
+		color="#3D4650",
+		fontcolor="black",
+		penwidth=1.25,
+		margin="0.16,0.10"
+	];
+	
+	edge [
+		color="grey",
+		penwidth=1,
+		arrowsize=0.5,
+		fontname="Times New Roman, SimSun",
+		fontsize=12,
+		fontcolor="grey"
+	];
+	
+	subgraph cluster_skillTree {
+		label=<<B>技能树</B>>;
+		labelloc=t;
+		fontsize=20;
+		fontname="Times New Roman, SimSun";
+		fontcolor="black";
+		color="black";
+		style="rounded";
+		penwidth=1.2;
+		margin=22;
+		
+		coin [
+			shape=box,
+			style="",
+			color="transparent",
+			fixedsize=true,
+			width=2.5,
+			height=0.35,
+			group="coin",
+			fontsize=16,
+			fontcolor="black",
+			label=<<B>猫头鹰币（单个节点）</B>>
+		];
+		legend [
+			shape=plain,
+			style="",
+			group="legend_center",
+			fontname="Times New Roman, SimSun",
+			label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="black">
+				<TR>
+					<TD BORDER="0"><FONT POINT-SIZE="16"><B>图例：</B></FONT></TD>
+					<TD BGCOLOR="#FCE8E5"><FONT POINT-SIZE="14">搏击训练</FONT></TD>
+					<TD BGCOLOR="#E8F5EA"><FONT POINT-SIZE="14">营养管理</FONT></TD>
+					<TD BGCOLOR="#E7F0FA"><FONT POINT-SIZE="14">行囊整理<BR />仓储收纳<BR />负重徒步</FONT></TD>
+					<TD BGCOLOR="#FFF0C9"><FONT POINT-SIZE="14">合流训练</FONT></TD>
+				</TR>
+			</TABLE>>
+		];
+		duration [
+			shape=box,
+			style="",
+			color="transparent",
+			fixedsize=true,
+			width=2.5,
+			height=0.35,
+			group="duration",
+			fontsize=16,
+			fontcolor="black",
+			label=<<B>持续时间（单个节点）</B>>
+		];
+		
+		f01 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 1\n（无需材料）"];
+		n01 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 1\n（无需材料）"];
+		s1 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 1\n（无需材料）"];
+		f02 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 2\n（碎石块×2）"];
+		n02 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 2\n（野浆果×2）"];
+		p1 [fillcolor="#E7F0FA", color="#5E88B5", label="行囊整理 1\n（厚帆布×2）"];
+		b1 [group="merge", shape=hexagon, fillcolor="#FFF0C9", color="#B68526", penwidth=1.65, margin="0.22,0.12", label="格挡训练 1\n（粗麻绳×2）"];
+		s2 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 2\n（毒蘑菇×2）"];
+		f03 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 3\n（怪物牙×2）"];
+		n03 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 3\n（防风灯×2）"];
+		l1 [fillcolor="#E7F0FA", color="#5E88B5", label="负重徒步 1\n（铸铁齿轮×2）"];
+		fight [shape=hexagon, fillcolor="#FFE6A8", color="#A97116", penwidth=1.90, margin="0.26,0.14", label="格斗精进\n（便携水壶×2）"];
+		f04 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 4\n（船舵×2）"];
+		n04 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 4\n（怀表×2）"];
+		s3 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 3\n（捕梦网×2）"];
+		f05 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 5\n（巨兽化石×2）"];
+		n05 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 5\n（没有神的灯×2）"];
+		p2 [fillcolor="#E7F0FA", color="#5E88B5", label="行囊整理 2\n（远航星图×2）"];
+		b2 [group="merge", shape=hexagon, fillcolor="#FFF0C9", color="#B68526", penwidth=1.65, margin="0.22,0.12", label="格挡训练 2\n（猫头鹰羽毛×2）"];
+		s4 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 4\n（没有神的灯×2）"];
+		f06 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 6\n（远航星图×2）"];
+		n06 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 6\n（巨兽化石×2）"];
+		l2 [fillcolor="#E7F0FA", color="#5E88B5", label="负重徒步 2\n（猫头鹰羽毛×2）"];
+		combat [shape=hexagon, fillcolor="#FFE6A8", color="#A97116", penwidth=1.90, margin="0.26,0.14", label=<搏击集训<BR />（<FONT COLOR="red">恶龙逆鳞</FONT>×1）>];
+		f07 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 7\n（碎石块×3 · 毒蘑菇×2）"];
+		n07 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 7\n（野浆果×3 · 防风灯×2）"];
+		s5 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 5\n（厚帆布×3 · 铸铁齿轮×2）"];
+		f08 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 8\n（粗麻绳×3 · 便携水壶×2）"];
+		n08 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 8\n（怪物牙×3 · 捕梦网×2）"];
+		p3 [fillcolor="#E7F0FA", color="#5E88B5", label="行囊整理 3\n（毒蘑菇×3 · 怀表×2）"];
+		b3 [group="merge", shape=hexagon, fillcolor="#FFF0C9", color="#B68526", penwidth=1.65, margin="0.22,0.12", label="格挡训练 3\n（防风灯×3 · 船舵×2）"];
+		s6 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 6\n（铸铁齿轮×3 · 巨兽化石×2）"];
+		f09 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 9\n（便携水壶×3 · 没有神的灯×2）"];
+		n09 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 9\n（捕梦网×3 · 远航星图×2）"];
+		l3 [fillcolor="#E7F0FA", color="#5E88B5", label="负重徒步 3\n（怀表×3 · 猫头鹰羽毛×2）"];
+		cube [shape=hexagon, fillcolor="#FFE6A8", color="#A97116", penwidth=1.90, margin="0.26,0.14", label=<魔方训练<BR />（<FONT COLOR="red">火龙蜡烛</FONT>×2 · 防风灯×3）>];
+		f10 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 10\n（碎石块×5 · 毒蘑菇×3）"];
+		n10 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 10\n（野浆果×5 · 防风灯×3）"];
+		s7 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 7\n（厚帆布×5 · 铸铁齿轮×3）"];
+		f11 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 11\n（粗麻绳×5 · 便携水壶×3）"];
+		n11 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 11\n（怪物牙×5 · 捕梦网×3）"];
+		p4 [fillcolor="#E7F0FA", color="#5E88B5", label="行囊整理 4\n（毒蘑菇×5 · 怀表×3）"];
+		b4 [group="merge", shape=hexagon, fillcolor="#FFF0C9", color="#B68526", penwidth=1.65, margin="0.22,0.12", label="格挡训练 4\n（防风灯×5 · 船舵×3）"];
+		s8 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 8\n（铸铁齿轮×5 · 巨兽化石×3）"];
+		f12 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 12\n（便携水壶×5 · 没有神的灯×3）"];
+		n12 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 12\n（捕梦网×5 · 远航星图×3）"];
+		l4 [fillcolor="#E7F0FA", color="#5E88B5", label="负重徒步 4\n（怀表×5 · 猫头鹰羽毛×3）"];
+		sprint [shape=hexagon, fillcolor="#FFE6A8", color="#A97116", penwidth=1.90, margin="0.26,0.14", label=<短跑集训<BR />（<FONT COLOR="red">珍珠花环</FONT>×3 · 猫头鹰羽毛×5）>];
+		f13 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 13\n（碎石块×8 · 毒蘑菇×5）"];
+		n13 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 13\n（野浆果×8 · 防风灯×5）"];
+		s9 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 9\n（厚帆布×8 · 铸铁齿轮×5）"];
+		f14 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 14\n（粗麻绳×8 · 便携水壶×5）"];
+		n14 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 14\n（怪物牙×8 · 捕梦网×5）"];
+		p5 [fillcolor="#E7F0FA", color="#5E88B5", label="行囊整理 5\n（毒蘑菇×8 · 怀表×5）"];
+		b5 [group="merge", shape=hexagon, fillcolor="#FFF0C9", color="#B68526", penwidth=1.65, margin="0.22,0.12", label="格挡训练 5\n（防风灯×8 · 船舵×5）"];
+		s10 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 10\n（铸铁齿轮×8 · 巨兽化石×5）"];
+		f15 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 15\n（便携水壶×8 · 没有神的灯×5）"];
+		n15 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 15\n（捕梦网×8 · 远航星图×5）"];
+		l5 [fillcolor="#E7F0FA", color="#5E88B5", label="负重徒步 5\n（怀表×8 · 猫头鹰羽毛×5）"];
+		warehouse [shape=hexagon, fillcolor="#FFE6A8", color="#A97116", penwidth=1.90, margin="0.26,0.14", label=<仓库清理<BR />（<FONT COLOR="red">瓶中船</FONT>×3 · 厚帆布×5 · 捕梦网×3）>];
+		f16 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 16\n（碎石块×10 · 毒蘑菇×8）"];
+		n16 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 16\n（野浆果×10 · 防风灯×8）"];
+		s11 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 11\n（厚帆布×10 · 铸铁齿轮×8）"];
+		f17 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 17\n（粗麻绳×10 · 便携水壶×8）"];
+		n17 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 17\n（怪物牙×10 · 捕梦网×8）"];
+		p6 [fillcolor="#E7F0FA", color="#5E88B5", label="行囊整理 6\n（毒蘑菇×10 · 怀表×8）"];
+		b6 [group="merge", shape=hexagon, fillcolor="#FFF0C9", color="#B68526", penwidth=1.65, margin="0.22,0.12", label="格挡训练 6\n（防风灯×10 · 船舵×8）"];
+		s12 [fillcolor="#E7F0FA", color="#5E88B5", label="仓储收纳 12\n（铸铁齿轮×10 · 巨兽化石×8）"];
+		f18 [fillcolor="#FCE8E5", color="#C76C63", label="搏击训练 18\n（便携水壶×10 · 没有神的灯×8）"];
+		n18 [fillcolor="#E8F5EA", color="#5F9D6D", label="营养管理 18\n（捕梦网×10 · 远航星图×8）"];
+		l6 [fillcolor="#E7F0FA", color="#5E88B5", label="负重徒步 6\n（怀表×10 · 猫头鹰羽毛×8）"];
+		shoot [shape=hexagon, fillcolor="#FFE6A8", color="#A97116", penwidth=1.90, margin="0.26,0.14", label=<射击进阶<BR />（<FONT COLOR="red">飞象奇壶</FONT>×3 · 怀表×8 · 远航星图×5）>]
+		
+		node [shape=box, style="rounded,filled", fillcolor="#D5F5E3", color="#5B8C5A", fontname="Times New Roman, SimSun", fontsize=14, penwidth=1.25, margin="0.16,0.10"];
+		lv2 [label="训练中心\nLv. 2"];
+		lv3 [label="训练中心\nLv. 3"];
+		lv4 [label="训练中心\nLv. 4"];
+		lv5 [label="训练中心\nLv. 5"];
+		lv6 [label="训练中心\nLv. 6"];
+		
+		node [shape=oval, style=filled, fillcolor="#EEE8DD", color="#C9C1B3", fontcolor="black", fontsize=14, margin="0.08,0.04", group="coin"];
+		c00 [label="1000"];
+		c01 [label="3000"];
+		c02 [label="1 万"];
+		c03 [label="2 万"];
+		c04 [label="5 万"];
+		c05 [label="2 万"];
+		c06 [label="3 万"];
+		c07 [label="4 万"];
+		c08 [label="5 万"];
+		c09 [label="10 万"];
+		c10 [label="6 万"];
+		c11 [label="8 万"];
+		c12 [label="10 万"];
+		c13 [label="12 万"];
+		c14 [label="20 万"];
+		c15 [label="14 万"];
+		c16 [label="16 万"];
+		c17 [label="18 万"];
+		c18 [label="20 万"];
+		c19 [label="30 万"];
+		c20 [label="22.5 万"];
+		c21 [label="25 万"];
+		c22 [label="27.5 万"];
+		c23 [label="30 万"];
+		c24 [label="50 万"];
+		c25 [label="32.5 万"];
+		c26 [label="35 万"];
+		c27 [label="37.5 万"];
+		c28 [label="40 万"];
+		c29 [label="60 万"];
+		
+		node [shape=oval, style=filled, fillcolor="#F1F4F7", color="#B8C0C8", fontcolor="black", fontsize=14, margin="0.08,0.04", group="duration"];
+		d00 [label="30 至 60 秒"];
+		d01 [label="5 至 10 分钟"];
+		d02 [label="1 小时"];
+		d03 [label="5 小时"];
+		d04 [label="20 小时"];
+		d05 [label="15 小时"];
+		d06 [label="20 小时"];
+		d07 [label="1 天 21 小时"];
+		d08 [label="2 天 12 小时"];
+		d09 [label="2 天 22 小时"];
+		d10 [label="20 小时"];
+		d11 [label="1 天 6 小时"];
+		d12 [label="1 天 16 小时"];
+		d13 [label="2 天 2 小时"];
+		d14 [label="4 天 4 小时"];
+		d15 [label="2 天 12 小时"];
+		d16 [label="2 天 22 小时"];
+		d17 [label="3 天 8 小时"];
+		d18 [label="4 天 4 小时"];
+		d19 [label="8 天 8 小时"];
+		d20 [label="5 天 5 小时"];
+		d21 [label="6 天 6 小时"];
+		d22 [label="7 天 7 小时"];
+		d23 [label="8 天 8 小时"];
+		d24 [label="12 天 12 小时"];
+		d25 [label="9 天 9 小时"];
+		d26 [label="10 天 10 小时"];
+		d27 [label="11 天 11 小时"];
+		d28 [label="12 天 12 小时"];
+		d29 [label="20 天 20 小时"];
+		
+		{ rank=same; coin; legend; duration; }
+		{ rank=same; c00; f01; n01; s1; d00; }
+		{ rank=same; c01; f02; n02; p1; d01; }
+		{ rank=same; c02; b1; s2; d02; }
+		{ rank=same; c03; f03; n03; l1; d03; }
+		{ rank=same; c04; fight; lv2; d04; }
+		{ rank=same; c05; f04; n04; s3; d05; }
+		{ rank=same; c06; f05; n05; p2; d06; }
+		{ rank=same; c07; b2; s4; d07; }
+		{ rank=same; c08; f06; n06; l2; d08; }
+		{ rank=same; c09; combat; lv3; d09; }
+		{ rank=same; c10; f07; n07; s5; d10; }
+		{ rank=same; c11; f08; n08; p3; d11; }
+		{ rank=same; c12; b3; s6; d12; }
+		{ rank=same; c13; f09; n09; l3; d13; }
+		{ rank=same; c14; cube; lv4; d14; }
+		{ rank=same; c15; f10; n10; s7; d15; }
+		{ rank=same; c16; f11; n11; p4; d16; }
+		{ rank=same; c17; b4; s8; d17; }
+		{ rank=same; c18; f12; n12; l4; d18; }
+		{ rank=same; c19; sprint; lv5; d19; }
+		{ rank=same; c20; f13; n13; s9; d20; }
+		{ rank=same; c21; f14; n14; p5; d21; }
+		{ rank=same; c22; b5; s10; d22; }
+		{ rank=same; c23; f15; n15; l5; d23; }
+		{ rank=same; c24; warehouse; lv6; d24; }
+		{ rank=same; c25; f16; n16; s11; d25; }
+		{ rank=same; c26; f17; n17; p6; d26; }
+		{ rank=same; c27; b6; s12; d27; }
+		{ rank=same; c28; f18; n18; l6; d28; }
+		{ rank=same; c29; shoot; d29; }
+		
+		f01 -> f02;
+		f01 -> n02;
+		n01 -> f02;
+		n01 -> n02;
+		s1 -> p1;
+		f02 -> b1;
+		n02 -> b1;
+		b1 -> f03;
+		b1 -> n03;
+		p1 -> s2;
+		s2 -> l1;
+		f03 -> fight[constraint=false];
+		n03 -> fight[weight=10];
+		l1 -> fight[constraint=false];
+		fight -> f04[constraint=false];
+		fight -> n04[weight=10];
+		fight -> s3[constraint=false];
+		f04 -> f05;
+		f04 -> n05;
+		n04 -> f05;
+		n04 -> n05;
+		s3 -> p2;
+		f05 -> b2;
+		n05 -> b2;
+		p2 -> s4;
+		s4 -> l2;
+		b2 -> f06;
+		b2 -> n06;
+		f06 -> combat[constraint=false];
+		n06 -> combat[weight=10];
+		l2 -> combat[constraint=false];
+		combat -> f07[constraint=false];
+		combat -> n07[weight=10];
+		combat -> s5[constraint=false];
+		f07 -> f08;
+		f07 -> n08;
+		n07 -> f08;
+		n07 -> n08;
+		s5 -> p3;
+		f08 -> b3;
+		n08 -> b3;
+		p3 -> s6;
+		s6 -> l3;
+		b3 -> f09;
+		b3 -> n09;
+		f09 -> cube[constraint=false];
+		n09 -> cube[weight=10];
+		l3 -> cube[constraint=false];
+		cube -> f10[constraint=false];
+		cube -> n10[weight=10];
+		cube -> s7[constraint=false];
+		f10 -> f11;
+		f10 -> n11;
+		n10 -> f11;
+		n10 -> n11;
+		s7 -> p4;
+		f11 -> b4;
+		n11 -> b4;
+		p4 -> s8;
+		s8 -> l4;
+		b4 -> f12;
+		b4 -> n12;
+		f12 -> sprint[constraint=false];
+		n12 -> sprint[weight=10];
+		l4 -> sprint[constraint=false];
+		sprint -> f13[constraint=false];
+		sprint -> n13[weight=10];
+		sprint -> s9[constraint=false];
+		f13 -> f14;
+		f13 -> n14;
+		n13 -> f14;
+		n13 -> n14;
+		s9 -> p5;
+		f14 -> b5;
+		n14 -> b5;
+		p5 -> s10;
+		s10 -> l5;
+		b5 -> f15;
+		b5 -> n15;
+		f15 -> warehouse[constraint=false];
+		n15 -> warehouse[weight=10];
+		l5 -> warehouse[constraint=false];
+		warehouse -> f16[constraint=false];
+		warehouse -> n16[weight=10];
+		warehouse -> s11[constraint=false];
+		f16 -> f17;
+		f16 -> n17;
+		n16 -> f17;
+		n16 -> n17;
+		s11 -> p6;
+		f17 -> b6;
+		n17 -> b6;
+		p6 -> s12;
+		s12 -> l6;
+		b6 -> f18;
+		b6 -> n18;
+		f18 -> shoot[constraint=false];
+		n18 -> shoot[weight=10];
+		l6 -> shoot[constraint=false];
+		
+		edge [style=invis, weight=100];
+		coin -> legend -> duration;
+		coin -> c00 -> c01 -> c02 -> c03 -> c04 -> c05 -> c06 -> c07 -> c08 -> c09 -> c10 -> c11 -> c12 -> c13 -> c14 -> c15 -> c16 -> c17 -> c18 -> c19 -> c20 -> c21 -> c22 -> c23 -> c24 -> c25 -> c26 -> c27 -> c28 -> c29 [weight=1000];
+		duration -> d00 -> d01 -> d02 -> d03 -> d04 -> d05 -> d06 -> d07 -> d08 -> d09 -> d10 -> d11 -> d12 -> d13 -> d14 -> d15 -> d16 -> d17 -> d18 -> d19 -> d20 -> d21 -> d22 -> d23 -> d24 -> d25 -> d26 -> d27 -> d28 -> d29 [weight=1000];
+		c00 -> f01 -> n01 -> s1 -> d00;
+		c01 -> f02 -> n02 -> p1 -> d01;
+		c02 -> b1 -> s2 -> d02;
+		c03 -> f03 -> n03 -> l1 -> d03;
+		c04 -> fight -> lv2 -> d04;
+		c05 -> f04 -> n04 -> s3 -> d05;
+		c06 -> f05 -> n05 -> p2 -> d06;
+		c07 -> b2 -> s4 -> d07;
+		c08 -> f06 -> n06 -> l2 -> d08;
+		c09 -> combat -> lv3 -> d09;
+		c10 -> f07 -> n07 -> s5 -> d10;
+		c11 -> f08 -> n08 -> p3 -> d11;
+		c12 -> b3 -> s6 -> d12;
+		c13 -> f09 -> n09 -> l3 -> d13;
+		c14 -> cube -> lv4 -> d14;
+		c15 -> f10 -> n10 -> s7 -> d15;
+		c16 -> f11 -> n11 -> p4 -> d16;
+		c17 -> b4 -> s8 -> d17;
+		c18 -> f12 -> n12 -> l4 -> d18;
+		c19 -> sprint -> lv5 -> d19;
+		c20 -> f13 -> n13 -> s9 -> d20;
+		c21 -> f14 -> n14 -> p5 -> d21;
+		c22 -> b5 -> s10 -> d22;
+		c23 -> f15 -> n15 -> l5 -> d23;
+		c24 -> warehouse -> lv6 -> d24;
+		c25 -> f16 -> n16 -> s11 -> d25;
+		c26 -> f17 -> n17 -> p6 -> d26;
+		c27 -> b6 -> s12 -> d27;
+		c28 -> f18 -> n18 -> l6 -> d28;
+		c29 -> shoot -> d29;
+	}
+}

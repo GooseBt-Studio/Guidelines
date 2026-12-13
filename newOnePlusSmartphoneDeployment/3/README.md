@@ -48,8 +48,8 @@
 ```
 adb shell settings delete global captive_portal_https_url
 adb shell settings delete global captive_portal_http_url
-adb shell settings put global captive_portal_http_url http://captive.v2ex.co/generate_204
-adb shell settings put global captive_portal_https_url http://captive.v2ex.co/generate_204
+adb shell settings put global captive_portal_http_url http://www.googleapis.cn/generate_204
+adb shell settings put global captive_portal_https_url https://www.googleapis.cn/generate_204
 ```
 
 在一加手机中启用飞行模式，然后关闭飞行模式，打开 Wifi，连接一个属于自己的安全的 Wifi 以进行测试。
@@ -60,7 +60,7 @@ adb shell settings put global captive_portal_https_url http://captive.v2ex.co/ge
 
 以下为笔者的一些额外感想。
 
-此处，笔者不推荐使用自己刷入第三方 ROM 的原因是，切换第三方系统需要梳理出各种切换关系（例如需要先切去低版本的 Oxygen OS 再切去低版本的第三方 ROM 再升级）和各种锁（其中一些会让手机“黑砖”），
+此处，笔者不推荐使用自行刷入第三方 ROM 的原因是，切换第三方系统需要梳理出各种切换关系（例如需要先切去低版本的 Oxygen OS 再切去低版本的第三方 ROM 再升级）和各种锁（其中一些会让手机“黑砖”），
 并面对更复杂的分区环境，这很容易让手机变砖；此外，一些官方指引如 [Nameless 官方指引](https://www.nameless.wiki/getting-started/flash-instructions)省略了安装驱动和固件的步骤，仅适合资深人士自己动手实现。
 事实上，只要硬件（尤其是主板）没有损坏，即使是“黑砖”也并不可怕，可怕的是没有开放的救砖包，救砖就会变得很麻烦，用户尝试的成本就会大幅度升高（前往售后中心的成本或付费远程救砖的成本）。
 因此，即使一加手机上没有任何数据，也要谨慎操作！此处，笔者建议完全开放 BootLoader 解锁的手机设备厂商保持开放救砖包以减轻售后服务负担，并能够减少黑灰产业链的滋生（如某些渠道抛售的救砖工具的授权码）；

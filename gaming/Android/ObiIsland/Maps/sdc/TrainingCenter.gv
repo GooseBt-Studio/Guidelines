@@ -1,0 +1,121 @@
+digraph TrainingCenter {
+	graph [
+		charset="UTF-8",
+		rankdir=TB,
+		newrank=true,
+		compound=true,
+		bgcolor="white",
+		pad=0.1,
+		nodesep=0.1,
+		ranksep=0.25,
+		splines=polyline,
+		fontname="Times New Roman, SimSun",
+		label=<<B>秘境寻宝</B>>,
+		labelloc=t,
+		fontsize=24,
+		fontcolor="black"
+	];
+	
+	node [
+		shape=box,
+		style="rounded,filled",
+		fontname="Times New Roman, SimSun",
+		fontsize=14,
+		color="#3D4650",
+		fontcolor="black",
+		penwidth=1.25,
+		margin="0.16,0.10"
+	];
+	
+	edge [
+		color="grey",
+		penwidth=1,
+		arrowsize=0.5,
+		fontname="Times New Roman, SimSun",
+		fontsize=12,
+		fontcolor="grey"
+	];
+	
+	subgraph cluster_trainingCenter {
+		label=<<B>训练中心</B>>;
+		labelloc=t;
+		fontsize=20;
+		fontname="Times New Roman, SimSun";
+		fontcolor="black";
+		color="black";
+		style="rounded";
+		penwidth=1.2;
+		margin=22;
+		
+		coin [
+			shape=box,
+			style="",
+			color="transparent",
+			fixedsize=true,
+			width=2.5,
+			height=0.35,
+			group="coin",
+			fontsize=16,
+			fontcolor="black",
+			label=<<B>猫头鹰币（单个节点）</B>>
+		];
+		duration [
+			shape=box,
+			style="",
+			color="transparent",
+			fixedsize=true,
+			width=2.5,
+			height=0.35,
+			group="duration",
+			fontsize=16,
+			fontcolor="black",
+			label=<<B>持续时间（单个节点）</B>>
+		];
+		level [shape=point, style=invis, width=0, height=0];
+		
+		node [shape=oval, style=filled, fillcolor="#EEE8DD", color="#C9C1B3", fontcolor="black", fontsize=14, margin="0.08,0.04", group="coin"];
+		c0 [label="5 万"];
+		c1 [label="25 万"];
+		c2 [label="60 万"];
+		c3 [label="100 万"];
+		c4 [label="200 万"];
+		
+		node [shape=box, style="rounded,filled", fillcolor="#D5F5E3", color="#5B8C5A", fontname="Times New Roman, SimSun", fontsize=14, penwidth=1.25, margin="0.16,0.10"];
+		lv1 [group="level", label="训练中心 Lv. 1\n（碎石块×10）"];
+		lv2 [group="level", label="训练中心 Lv. 2\n（厚帆布×20 · 粗麻绳×20）"];
+		lv3 [group="level", label="训练中心 Lv. 3\n（防风灯×30 · 铜铁齿轮×20）"];
+		lv4 [group="level", label=<训练中心 Lv. 4<BR />（捕梦网×40 · 船舵×30 · <FONT COLOR="red">恶龙逆鳞</FONT>×5）>];
+		lv5 [group="level", label=<训练中心 Lv. 5<BR />（怀表×50 · 巨兽化石×40 · <FONT COLOR="red">珍珠花环</FONT>×8）>];
+		lv6 [group="level", label="训练中心 Lv. 6"];
+		
+		node [shape=oval, style=filled, fillcolor="#F1F4F7", color="#B8C0C8", fontcolor="black", fontsize=14, margin="0.08,0.04", group="duration"];
+		d0 [label="8 小时"];
+		d1 [label="3 天"];
+		d2 [label="6 天"];
+		d3 [label="10 天"];
+		d4 [label="15 天"];
+		
+		lv1 -> lv2;
+		lv2 -> lv3;
+		lv3 -> lv4;
+		lv4 -> lv5;
+		lv5 -> lv6;
+		
+		edge [style=invis, weight=100];
+		coin -> level -> duration;
+		coin -> c0 -> c1 -> c2 -> c3 -> c4 [weight=1000];
+		duration -> d0 -> d1 -> d2 -> d3 -> d4 [weight=1000];
+		c0 -> lv1 -> d0;
+		c1 -> lv2 -> d1;
+		c2 -> lv3 -> d2;
+		c3 -> lv4 -> d3;
+		c4 -> lv5 -> d4;
+		
+		{ rank=same; coin; level; duration; }
+		{ rank=same; c0; lv1; d0; }
+		{ rank=same; c1; lv2; d1; }
+		{ rank=same; c2; lv3; d2; }
+		{ rank=same; c3; lv4; d3; }
+		{ rank=same; c4; lv5; d4; }
+	}
+}
